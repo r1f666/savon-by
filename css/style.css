@@ -116,6 +116,11 @@ p{margin:0 0 1em}
   .steps{grid-template-columns:1fr}
 }
 
+/* Article meta */
+.article__meta{display:flex;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+.article__date,.article__updated{font-size:.9rem;color:var(--muted)}
+.article__updated::before{content:"·";margin-right:8px;opacity:.4}
+
 /* Reviews */
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .quotes figure{margin:0;padding:28px;background:#fff;border-radius:var(--r);border-left:6px solid var(--honey)}

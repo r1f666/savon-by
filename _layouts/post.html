@@ -9,7 +9,12 @@ breadcrumbs:
 <article class="section">
   <div class="wrap article">
     <h2 class="h2">{{ page.title }}</h2>
-    <time datetime="{{ page.date | date_to_xmlschema }}" class="article__date">{{ page.date | date: "%d %B %Y" }}</time>
+    <div class="article__meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" class="article__date">Опубликовано: {{ page.date | date: "%d %B %Y" }}</time>
+      {% if page.updated %}
+      <time datetime="{{ page.updated | date_to_xmlschema }}" class="article__updated">Обновлено: {{ page.updated | date: "%d %B %Y" }}</time>
+      {% endif %}
+    </div>
 
     {{ content }}
 
