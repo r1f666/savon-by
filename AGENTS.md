@@ -4,7 +4,7 @@
 > **Домен:** `https://savon.by/` (GitHub Pages → `https://r1f666.github.io/savon-by/`)
 > **Репозиторий:** `https://github.com/r1f666/savon-by`
 > **Технологии:** Jekyll 4.3, Ruby 3.2, GitHub Pages, zero-build deploy
-> **Последнее обновление:** 2026-11-15
+> **Последнее обновление:** 2026-12-20
 
 ---
 
@@ -19,14 +19,22 @@ savon-by/
 ├── product-lav.html              # Детальная страница товара (layout: default)
 ├── product-hny.html              # Детальная страница товара (layout: default)
 ├── product-olv.html              # Детальная страница товара (layout: default)
+├── product-alm.html              # Детальная страница товара (layout: default)
+├── product-set.html              # Детальная страница товара (layout: default)
+├── product-acc.html              # Детальная страница товара (layout: default)
 ├── 404.html                      # Страница ошибки (статическая)
 ├── _layouts/
 │   ├── default.html              # Базовый layout (header, nav, footer, dock)
 │   └── post.html                 # Layout для статей блога
-├── _posts/                       # Markdown-статьи блога
-│   ├── 2026-11-15-bombochka-dlya-vanny.md
+├── _posts/                       # Markdown-статьи блога (10 статей)
+│   ├── 2026-12-20-pochemu-posle-myla-styagivaet-kozhu-zimoj.md
+│   ├── 2026-12-09-god-kozy-2027-mylo-bombbochki-pod-zakaz.md
+│   ├── 2026-12-03-pochemu-mylo-rukoy-raboty-eto-luchshiy-podarok-na-2027-god.md
+│   ├── 2026-11-29-mylo-rukoy-raboty-chem-otlichaetsya-ot-magazinnogo.md
+│   ├── 2026-11-21-bombochka-dlya-vanny.md
+│   ├── 2026-11-20-chto-podarit-na-novyj-god-2027.md
 │   ├── 2026-11-13-chto-delat-esli-mylo-zaplakalo.md
-│   ├── 2026-10-15-kak-uhazhivat-za-naturalnym-myлом.md
+│   ├── 2026-10-15-kak-uhazhivat-za-naturalnym-mylom.md
 │   ├── 2026-09-20-podarochnye-nabory-iz-myla.md
 │   └── 2026-08-10-naturalnye-masla-dlya-raznyh-tipov-kozhi.md
 ├── blog/
@@ -52,7 +60,7 @@ savon-by/
 ├── robots.txt
 ├── _headers                      # Security headers + cache control
 ├── CNAME                         # Домен: savon.by
-├── llm.txt                       # Документация для AI/LLM
+├── llms.txt                      # Документация для AI/LLM
 ├── .github/
 │   └── workflows/
 │       └── pages.yml             # GitHub Actions: Ruby setup → jekyll build → deploy
