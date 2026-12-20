@@ -22,3 +22,7 @@ Gemfile.lock
 
 # Images (originals > 1200px)
 img/products/*/main-*.webp
+
+# Local image drop folders
+PIC-UPD/
+img/new/
