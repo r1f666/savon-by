@@ -40,6 +40,7 @@ p{margin:0 0 1em}
 .top{position:sticky;top:0;z-index:50;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-soft)}
 .top__in{display:flex;align-items:center;gap:28px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.5rem}
+.logo__img{display:block;width:36px;height:36px;object-fit:contain;border-radius:8px;background:#fff}
 .nav{display:flex;gap:24px;margin-left:auto}
 .nav a{text-decoration:none;padding:6px 0}
 .nav a:hover{text-decoration:underline}

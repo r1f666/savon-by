@@ -44,8 +44,9 @@ savon-by/
 ├── js/
 │   └── main.js                   # Фильтр каталога, аналитика целей
 ├── img/
-│   ├── apple-touch-icon.png
-│   ├── og-image.png
+│   ├── logo.webp                 # актуальный логотип 1024×1024: шапка, favicon, PWA, OG, Schema
+│   ├── apple-touch-icon.png      # старая иконка (не используется)
+│   ├── og-image.png              # старый OG (не используется)
 │   └── products/
 │       ├── lav/
 │       │   ├── main-400.webp
@@ -155,7 +156,7 @@ savon-by/
 - **Article** на страницах блога: headline, datePublished, author, description
 
 ### 4.3 Open Graph
-- `og:image`: `https://savon.by/img/og-image.png` (1200x630)
+- `og:image`: `https://savon.by/img/logo.webp` (1024x1024)
 - `og:locale`: `ru_RU`
 - `og:site_name`: `Savon.by`
 

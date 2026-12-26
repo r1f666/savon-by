@@ -1,7 +1,7 @@
 # Savon.by — README проекта
 
 > **Живой документ.** Сюда заносятся полная структура сайта, актуальные данные, все новые изменения и правки. При каждом изменении проекта разделы «Структура», «Состав блога», «Аудит» и «Журнал изменений» обновляются в тот же день.
-> **Актуальность:** 26.12.2026 · **Последний пуш:** `6c5b52e` (чистка контента, статья 26.12, SEO/Schema, `README.md`, `TZ-IMAGES.md`) · локально: редизайн карточки товара по ТЗ
+> **Актуальность:** 26.12.2026 · **Последний пуш:** `c86e6b0` (чистка контента, статья 26.12, SEO/Schema, редизайн карточки, `img/logo.webp`) · локально: применение `logo.webp` везде
 
 ---
 
@@ -70,9 +70,10 @@ savon-by/
 ├── catalog.html                     # каталог: 6 карточек + фильтр .chips
 ├── css/style.css                    # все стили (~9.5 КБ), CSS-переменные :root, адаптив 900px / 620px
 ├── docs/CNAME                       # дубль CNAME в docs/ (savon.by)
-├── favicon.svg                      # SVG-иконка (зелёный фон + лавандовый брусок)
+├── favicon.svg                      # старая SVG-иконка (не используется с 26.12.2026)
 ├── img/
-│   ├── apple-touch-icon.png         # 180×180, 870 Б
+│   ├── logo.webp                    # НОВЫЙ логотип 1024×1024, 15 КБ (шапка, favicon, PWA, OG, Schema)
+│   ├── apple-touch-icon.png         # 180×180, 870 Б (старая иконка, не используется)
 │   ├── icon-192.png                 # 192×192, 3.6 КБ (PWA)
 │   ├── icon-512.png                 # 512×512, 9.9 КБ (PWA)
 │   ├── icon-maskable-512.png        # 512×512, 9.3 КБ (PWA maskable)
@@ -95,7 +96,7 @@ savon-by/
 ├── product-set.html                 # /product-set/  (арт. 2001)
 ├── product-acc.html                 # /product-acc/  (арт. 3001)
 ├── robots.txt                       # Allow: / + Sitemap: https://savon.by/sitemap.xml
-├── site.webmanifest                 # PWA-манифест: 4 иконки, theme_color #2F4A3A
+├── site.webmanifest                 # PWA-манифест: /img/logo.webp (1024×1024, any maskable), theme_color #2F4A38
 ├── PIC-UPD/                         # ЛОКАЛЬНАЯ папка для новых исходников (в .gitignore, не пушится)
 └── img/new/                         # ЛОКАЛЬНАЯ папка со шпаргалкой промптов (в .gitignore, не пушится)
 ```
@@ -168,7 +169,7 @@ savon-by/
 - **Jekyll 4.3** (`_config.yml`): `url: https://savon.by`, `baseurl: ""`, `markdown: kramdown`, плагины `jekyll-feed`, `jekyll-sitemap`, `jekyll-seo-tag`, тема `minima` (подключена, но используется свой `_layouts/default.html`).
 - **Деплой:** `.github/workflows/pages.yml` — push в `main` или `workflow_dispatch`; Ruby 3.2 с `bundler-cache: true`, `bundle exec jekyll build --destination _site`, `upload-pages-artifact@v3`, `deploy-pages@v4`.
 - **Домен:** `CNAME` = `savon.by`; 4 A-записи на IP GitHub Pages (`185.199.108–111.153`). 26.12.2026 из `CNAME` убраны маркеры конфликта слияния `<<<<<<< / ======= / >>>>>>>`.
-- **SEO:** `title`, `description`, `keywords` на всех страницах, canonical, Open Graph (`og:image` = `https://savon.by/img/og-image.png`, 1200×630), Twitter card, `article:published_time` для статей.
+- **SEO:** `title`, `description`, `keywords` на всех страницах, canonical, Open Graph (`og:image` = `https://savon.by/img/logo.webp`, 1024×1024), Twitter card, `article:published_time` для статей.
 - **Schema.org:** в `_layouts/default.html` блок `Store` (name, telephone, email, address, areaServed), плюс `Product`/`Offer` на 6 страницах товаров (из front matter `sku`, `price`, `product_name`, `product_image`) и `Article` на статьях (`page.layout == 'post'`). Добавлено 26.12.2026.
 - **Sitemap / RSS:** генерируются автоматически плагинами, статический `sitemap.xml` удалён 20.12.2026.
 - **`_headers`:** CSP разрешает inline-стили/скрипты, Google Fonts и `clarity.ms`; кэш CSS/JS 1 день, img 30 дней. GitHub Pages этот файл **не применяет** (это формат Netlify/Cloudflare).
@@ -182,9 +183,10 @@ savon-by/
 
 | Файл | Размер | Вес |
 |---|---|---|
-| `img/og-image.png` | 1200×630 | 33 КБ |
-| `img/apple-touch-icon.png` | 180×180 | 870 Б |
-| `img/icon-192.png` / `icon-512.png` / `icon-maskable-512.png` | 192 / 512 / 512 | 3.6 / 9.9 / 9.3 КБ |
+| `img/logo.webp` | 1024×1024 | 15 КБ (актуальный логотип: шапка, favicon, apple-touch-icon, PWA, OG, Store.image) |
+| `img/og-image.png` | 1200×630 | 33 КБ (старый OG, не используется) |
+| `img/apple-touch-icon.png` | 180×180 | 870 Б (старая иконка, не используется) |
+| `img/icon-192.png` / `icon-512.png` / `icon-maskable-512.png` | 192 / 512 / 512 | 3.6 / 9.9 / 9.3 КБ (старые PWA-иконки, не используются) |
 | `img/hero/new-year-hero.webp` | 2030×1868 | 294 КБ (исходник, удалён из git 26.12.2026; локально в `PIC-UPD/`) |
 | `img/hero/new-year-hero-1200.webp` | 1200×1104 | 150 КБ |
 | `img/hero/new-year-hero-800.webp` | 800×736 | 79 КБ |
@@ -341,6 +343,7 @@ savon-by/
 | 26.12.2026 | `img/hero/new-year-hero.webp` (2030×1868) лежал в репозитории | Исходник перенесён в `PIC-UPD/` (локально), из git удалён |
 | 26.12.2026 | `llms.txt` сохранял устаревшие заголовки/описания 10 переписанных постов (включая выдуманные товары и «исследования») | Таблица статей пересобрана из актуального front matter (11 строк); `AGENTS.md` обновлён на последнюю статью 2026-12-26 |
 | 26.12.2026 | Карточки имели капсульную кнопку на всю ширину, underlined H3, 1:1 фото и рваные ряды по высоте | Редизайн по ТЗ: палитра/токены, 4:5 фото с бейджем, теги, clamp-описание, цена + компактная кнопка в `.card__footer` с `margin-top:auto`, hover/focus и адаптив (см. раздел 5) |
+| 26.12.2026 | Новый логотип `img/logo.webp` (1024×1024) не был подключён | Применён везде: шапка `_layouts/default.html` и `404.html` (`.logo__img`), favicon и apple-touch-icon, `site.webmanifest`, `og:image`, `Store.image`; старые иконки остались в репозитории без ссылок |
 | 20.12.2026 | Отсутствовали 3 страницы товаров (`/product-alm/`, `/product-set/`, `/product-acc/`) | Созданы в стиле существующих, с артикулами, Viber-ссылками и целями |
 | 20.12.2026 | Пост с кириллицей в имени файла и permalink (`myлом`) | Переименован в `-mylom.md`, permalink и ссылки исправлены |
 | 20.12.2026 | Статический `sitemap.xml` устарел и конфликтовал с плагином | Удалён, генерируется `jekyll-sitemap` |
@@ -369,7 +372,9 @@ savon-by/
 
 | Дата | Коммит | Что сделано |
 |---|---|---|
-| 26.12.2026 | *(локально)* | Редизайн карточки товара по ТЗ «эко-минимализм / крафтовая аптека»: токены в `css/style.css`, новая разметка 6 карточек в `catalog.html` и 3 в `index.html` (бейдж, `.card__body`, `.card__meta`, `.card__desc`, `.card__tags`, `.card__footer` с ценой и компактной кнопкой), hover/focus/адаптив; `README.md` обновлён |
+| 26.12.2026 | *(локально)* | `img/logo.webp` (1024×1024) применён везде: шапка, favicon, apple-touch-icon, PWA-манифест, `og:image`, `Store.image`; `.logo__img` в `css/style.css`; `README.md` и `AGENTS.md` обновлены |
+| 26.12.2026 | `c86e6b0` | Добавлен `img/logo.webp` (1024×1024, WebP, 15 КБ) |
+| 26.12.2026 | `abc18f9` | Редизайн карточки товара по ТЗ «эко-минимализм / крафтовая аптека» |
 | 26.12.2026 | `6c5b52e` | Полная чистка контента: 9 статей переписаны без следов ИИ, новая статья 26.12, правки 12-20; исправлены `CNAME`, `site.viber`, breadcrumbs/H1, Schema Product+Article, главная/каталог/продукты/`llms.txt`/`AGENTS.md`, создан `README.md` и `TZ-IMAGES.md`; исходник hero 2030 удалён из git |
 | 26.12.2026 | *(локально, ранее)* | Аудит сайта и всех 10 статей с регламентом «без следов ИИ»; исправлены `CNAME`, двойной плюс в `site.viber`, дубль «Главная» в крошках двух постов и 2 кракозябры в UTF-8; обновлена дата в `AGENTS.md` |
 | 20.12.2026 | `63afba5` | Загружены реальные фото для `alm`, `set`, `acc` (6 WebP, 400/800), убраны водяные знаки; `PIC-UPD/` и `img/new/` в `.gitignore` |

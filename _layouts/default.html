@@ -21,9 +21,9 @@
   <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   <meta property="og:url" content="{{ site.url }}{% if page.canonical %}{{ page.canonical }}{% else %}{{ page.url | replace:'index.html','' }}{% endif %}">
-  <meta property="og:image" content="{{ site.url }}/img/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="{{ site.url }}/img/logo.webp">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
   {% if page.layout == 'post' and page.date %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
   {% endif %}
@@ -32,9 +32,8 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicon / PWA -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="icon" href="/img/logo.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="/img/logo.webp">
   <link rel="manifest" href="/site.webmanifest">
 
   <!-- Fonts -->
@@ -61,7 +60,7 @@
     "@type": "Store",
     "name": "{{ site.title }}",
     "url": "{{ site.url }}/",
-    "image": "{{ site.url }}/img/og-image.png",
+    "image": "{{ site.url }}/img/logo.webp",
     "description": "{{ site.description }}",
     "areaServed": [{"@type":"City","name":"Минск"},{"@type":"Country","name":"Беларусь"}],
     "telephone": "+{{ site.viber }}",
@@ -117,7 +116,7 @@
   <header class="top">
     <div class="wrap top__in">
       <a class="logo" href="/" aria-label="{{ site.title }} — на главную">
-        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="9" width="28" height="16" rx="6" fill="#A58FCB"/><rect x="5" y="11" width="22" height="5" rx="3" fill="#fff" opacity=".3"/></svg>
+        <img class="logo__img" src="/img/logo.webp" width="40" height="40" alt="" aria-hidden="true" decoding="async">
         <span>{{ site.title }}</span>
       </a>
       <nav class="nav" aria-label="Разделы">
