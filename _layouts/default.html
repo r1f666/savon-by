@@ -64,7 +64,7 @@
     "image": "{{ site.url }}/img/og-image.png",
     "description": "{{ site.description }}",
     "areaServed": [{"@type":"City","name":"Минск"},{"@type":"Country","name":"Беларусь"}],
-    "telephone": "{{ site.viber }}",
+    "telephone": "+{{ site.viber }}",
     "email": "{{ site.email }}",
     "address": {
       "@type": "PostalAddress",
@@ -74,6 +74,42 @@
     }
   }
   </script>
+  {% if page.sku %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ page.product_name | default: page.title | jsonify }},
+    "sku": "{{ page.sku }}",
+    "description": {{ page.description | jsonify }},
+    "image": "{{ site.url }}{{ page.product_image }}",
+    "brand": {"@type": "Brand", "name": "{{ site.title }}"},
+    "offers": {
+      "@type": "Offer",
+      "price": "{{ page.price }}",
+      "priceCurrency": "BYN",
+      "availability": "https://schema.org/InStock",
+      "seller": {"@type": "Organization", "name": "{{ site.title }}", "telephone": "+{{ site.viber }}"}
+    }
+  }
+  </script>
+  {% endif %}
+  {% if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.updated | default: page.date | date_to_xmlschema }}",
+    "author": {"@type": "Organization", "name": "{{ site.author.name }}"},
+    "publisher": {"@type": "Organization", "name": "{{ site.title }}"},
+    "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+    "inLanguage": "ru"
+  }
+  </script>
+  {% endif %}
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>

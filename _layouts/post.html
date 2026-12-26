@@ -1,14 +1,12 @@
 ---
 layout: default
 breadcrumbs:
-  - text: Главная
-    url: /
   - text: Блог
     url: /blog/
 ---
 <article class="section">
   <div class="wrap article">
-    <h2 class="h2">{{ page.title }}</h2>
+    <h1 class="h2">{{ page.title }}</h1>
     <div class="article__meta">
       <time datetime="{{ page.date | date_to_xmlschema }}" class="article__date">Опубликовано: {{ page.date | date: "%d %B %Y" }}</time>
       {% if page.updated %}
@@ -20,7 +18,7 @@ breadcrumbs:
 
     <p style="margin-top:32px;padding:24px;background:var(--sage);border-radius:var(--r);">
       <strong>Хотите попробовать натуральное мыло ручной работы?</strong>
-      Позвоните или напишите в Viber: <a href="tel:+{{ site.viber }}">{{ site.phone }}</a> или на <a href="mailto:{{ site.email }}">{{ site.email }}</a> — поможем выбрать идеальный вариант!
+      Позвоните или напишите в Viber: <a href="tel:+{{ site.viber }}">{{ site.phone }}</a> или на <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Подскажем по составу и наличию.
     </p>
   </div>
 </article>
