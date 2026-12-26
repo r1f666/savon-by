@@ -119,15 +119,17 @@
         <img class="logo__img" src="/img/logo.webp" width="40" height="40" alt="" aria-hidden="true" decoding="async">
         <span>{{ site.title }}</span>
       </a>
-      <nav class="nav" aria-label="Разделы">
+      <nav class="nav" id="site-nav" aria-label="Разделы">
         <a href="/">Главная</a>
         <a href="/catalog/">Каталог</a>
         <a href="/blog/">Блог</a>
+        <a href="/#compose">Ингредиенты</a>
         <a href="/#about">О мастере</a>
         <a href="/#reviews">Отзывы</a>
         <a href="/#contacts">Контакты</a>
       </nav>
       <a class="btn btn--small" href="viber://chat?number=%2B{{ site.viber }}" data-goal="viber_header">Viber</a>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -158,9 +160,23 @@
     <div class="wrap"><p>© <span id="year">{{ 'now' | date: '%Y' }}</span> {{ site.title }} — мыло ручной работы. Все права защищены.</p></div>
   </footer>
 
-  <nav class="dock" aria-label="Быстрая связь">
-    <a href="tel:+{{ site.viber }}" data-goal="call_dock">Позвонить</a>
-    <a href="viber://chat?number=%2B{{ site.viber }}" data-goal="viber_dock">Viber</a>
+  <nav class="dock" aria-label="Основная навигация">
+    <a href="/" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Главная</span>
+    </a>
+    <a href="/catalog/" data-nav="catalog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+      <span>Каталог</span>
+    </a>
+    <a href="/blog/" data-nav="blog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>Блог</span>
+    </a>
+    <a href="viber://chat?number=%2B{{ site.viber }}" data-goal="viber_dock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.9-.9L3 21l1.9-5.5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c0 3 2.4 5.5 5.5 5.5l1-1.5-1.8-.8-.7.7a4.5 4.5 0 0 1-2.4-2.4l.7-.7-.8-1.8z"/></svg>
+      <span>Viber</span>
+    </a>
   </nav>
 
   <script src="/js/main.js" defer></script>
